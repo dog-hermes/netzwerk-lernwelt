@@ -153,3 +153,6 @@ body.panel-open #hint{display:none}
   #legend ul{grid-template-columns:auto}
 }
 @media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto!important} }
+
+/* hidden-Attribut muss display-Regeln schlagen (z.B. #panel display:flex) */
+[hidden]{display:none!important}
