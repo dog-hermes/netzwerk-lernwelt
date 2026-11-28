@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Netzwerk-Lernwelt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app"></div>
+<div id="labels"></div>
+
+<nav id="nav" aria-label="Stationen">
+  <div class="brand"><i></i>Netzwerk-Lernwelt</div>
+  <div class="navbtns" id="navbtns"></div>
+  <button class="modebtn" id="modeBtn" type="button" title="Steuerungsmodus wechseln"><span>Modus</span> Umkreisen</button>
+</nav>
+
+<aside id="panel" hidden aria-live="polite">
+  <div class="ph"><div><div class="chip" id="pChip"></div><h2 id="pTitle"></h2></div><button id="pClose" type="button" aria-label="Info schliessen">✕</button></div>
+  <div class="pb" id="pBody"></div>
+</aside>
+
+<div id="hud">
+  <details id="legend"><summary>Legende</summary>
+    <ul>
+      <li><i style="--c:var(--privat)"></i>Privat (intern)</li>
+      <li><i style="--c:var(--oeff)"></i>Öffentlich</li>
+      <li><i style="--c:var(--res)"></i>Reserviert / Doku</li>
+      <li><i style="--c:var(--loop)"></i>Loopback / Link-Local</li>
+      <li><i style="--c:var(--multi)"></i>Multicast</li>
+      <li><i style="--c:var(--dns)"></i>DNS</li>
+      <li><i style="--c:var(--fw)"></i>Firewall</li>
+      <li><i style="--c:var(--dmz)"></i>DMZ</li>
+      <li><i style="--c:#f4f7ff"></i>Datenpaket</li>
+    </ul>
+  </details>
+  <div class="mapbox"><span>Karte</span><canvas id="map" width="150" height="150" aria-label="Übersichtskarte der Stationen, klicken zum Hinfliegen"></canvas></div>
+</div>
+
+<div id="hint"><kbd>Ziehen</kbd> drehen · <kbd>Scroll</kbd> zoomen · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> fliegen · <kbd>Q</kbd><kbd>E</kbd> hoch/runter · <kbd>Klick</kbd> Infos</div>
+
+<div id="cap" hidden>
+  <div class="cap-top"><span id="capStep"></span><span id="capTitle"></span></div>
+  <div class="progress"><i id="capBar"></i></div>
+  <p id="capText"></p>
+  <div class="cap-btns">
+    <button id="capPrev" type="button">◀ Zurück</button>
+    <button id="capPause" type="button">Pause</button>
+    <button id="capNext" type="button">Weiter ▶</button>
+    <button id="capClose" type="button" aria-label="Animation beenden">✕</button>
+  </div>
+</div>
+<div id="tip" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
