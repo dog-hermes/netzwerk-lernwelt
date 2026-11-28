@@ -121,8 +121,8 @@ const globe=new THREE.Group(); globe.position.set(0,9,0); scene.add(globe);
 const gGeo=new THREE.IcosahedronGeometry(7,2);
 const gMesh=new THREE.Mesh(gGeo, fillMat(C.oeff,.12,.35)); globe.add(gMesh);
 globe.add(new THREE.LineSegments(new THREE.EdgesGeometry(gGeo,1), lineMat(C.oeff,.55)));
-pick(gMesh,'internet','Das Internet');
-label(globe,'Das Internet',{y:9.5,cls:'big',max:300,key:'internet'});
+pick(gMesh,'internet','Da Internetz, yo');
+label(globe,'Da Internetz, yo',{y:9.5,cls:'big',max:300,key:'internet'});
 
 /* ---------- Station 1: IPv4 ---------- */
 const S1=makeStation(0,'ipv4','IPv4-Adressraum',C.oeff,'var(--oeff)'); S1.cam.set(0,30,35); S1.look.set(0,0,-2);
